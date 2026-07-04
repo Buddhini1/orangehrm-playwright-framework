@@ -16,6 +16,6 @@ utils/ → Helper functions
 
 ## 🚀 How to Run
 
-npm install
-npx playwright test
-npx playwright show-report
+- npm install
+- npx playwright test
+- npx playwright show-report
