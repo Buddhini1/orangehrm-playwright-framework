@@ -3,12 +3,18 @@ export class DashboardPage {
     constructor(page) {
         this.page = page;
 
-        this.profileMenu = '.oxd-userdropdown-img';
+        this.profileMenu = page.locator('.oxd-userdropdown-img');
         this.logoutButton = page.getByRole('menuitem', { name: 'Logout' });
+
+        this.pimMenu = page.getByRole('link', { name: 'PIM' });
+    }
+
+    async openPIM() {
+        await this.pimMenu.click();
     }
 
     async logout() {
-        await this.page.click(this.profileMenu);
+        await this.profileMenu.click();
         await this.logoutButton.click();
     }
 

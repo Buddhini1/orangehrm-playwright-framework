@@ -11,45 +11,45 @@ test.beforeEach(async ({ page }) => {
     await loginPage.navigate();
 });
 
-// test('Login - Verify user can login with valid credentials', async ({ page }) => {
+test('Login - Verify user can login with valid credentials', async ({ page }) => {
 
-//     //const loginPage = new LoginPage(page);
-//     //await loginPage.navigate();
-//     //use let loginPage = new LoginPage(page); instead commented section here.(befoereach hook)
-//     await loginPage.login(
-//         loginData.validUser.username,
-//         loginData.validUser.password
-//     );
+    //const loginPage = new LoginPage(page);
+    //await loginPage.navigate();
+    // use let loginPage instead commented section here.(befoereach hook)
+    await loginPage.login(
+        loginData.validUser.username,
+        loginData.validUser.password
+    );
 
-//     await expect(page).toHaveURL(/dashboard/);
+    await expect(page).toHaveURL(/dashboard/);
 
-// });
+});
 
-// test('Login - Verify error message is displayed for invalid credentials', async ({ page }) => {
+test('Login - Verify error message is displayed for invalid credentials', async ({ page }) => {
 
-//     await loginPage.login(
-//         loginData.invalidUser.username,
-//         loginData.invalidUser.password
-//     );
+    await loginPage.login(
+        loginData.invalidUser.username,
+        loginData.invalidUser.password
+    );
 
-//     await expect(
-//         page.locator('.oxd-alert-content-text')
-//     ).toContainText('Invalid credentials');
+    await expect(
+        page.locator('.oxd-alert-content-text')
+    ).toContainText('Invalid credentials');
 
-// });
+});
 
-// test('Login - Verify validation message for empty username', async ({ page }) => {
+test('Login - Verify validation message for empty username', async ({ page }) => {
 
-//     await loginPage.login(
-//         loginData.emptyUsername.username,
-//         loginData.emptyUsername.password
-//     );
+    await loginPage.login(
+        loginData.emptyUsername.username,
+        loginData.emptyUsername.password
+    );
 
-//     await expect(
-//         page.locator('.oxd-input-field-error-message')
-//     ).toContainText('Required');
+    await expect(
+        page.locator('.oxd-input-field-error-message')
+    ).toContainText('Required');
 
-// });
+});
 
 test('Login - Verify user can logout successfully', async ({ page }) => {
 
@@ -67,3 +67,17 @@ test('Login - Verify user can logout successfully', async ({ page }) => {
     ).toBeVisible();
 
 });
+
+// test('PIM - Verify user can open PIM module', async ({ page }) => {
+
+//     const pimPage = new PIMPage(page);
+
+//     await loginPage.login(
+//         loginData.validUser.username,
+//         loginData.validUser.password
+//     );
+
+//     await pimPage.openPIM();
+//     await expect(page).toHaveURL(/pim/);
+
+// }); need to add pimpage import
