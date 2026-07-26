@@ -14,9 +14,10 @@ export class PIMPage {
         this.saveButton = page.getByRole('button', { name: 'Save' });
 
         //Employee search
-        this.employeeNameSearchInput = page.getByPlaceholder('Type for hints...');
+       //this.employeeNameSearchInput = page.getByPlaceholder('Type for hints...'); - changed to getByRole('textbox', { name: 'Type for hints...' }).first() for better accessibility
+        this.employeeNameSearchInput = page.getByRole('textbox', { name: 'Type for hints...' }).first();
         this.searchButton = page.getByRole('button', { name: 'Search' });
-        this.resetButton - page.getByRole('button',{name:reset});
+        this.resetButton = page.getByRole('button',{name: "Reset"});
 
     }
     
@@ -50,7 +51,7 @@ export class PIMPage {
     await this.clickSave();
     }
 
-    async enterEmployee(employeeName) {
+    async enterEmployeeName(employeeName) {
         await this.employeeNameSearchInput.fill(employeeName);
     }
 
@@ -63,7 +64,7 @@ export class PIMPage {
     }
 
     async searchEmployee(employeeName){
-        await this.enterEmployee(employeeName);
+        await this.enterEmployeeName(employeeName);
         await this.clickSearchButton();
     }
 }
